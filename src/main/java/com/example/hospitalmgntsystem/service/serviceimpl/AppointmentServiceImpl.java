@@ -66,4 +66,43 @@ public class AppointmentServiceImpl implements AppointmentService {
         }
         return responseDtoList;
     }
+
+    @Override
+    public List<AppointmentResponseDto> getAppointmentsByDoctor(Integer doctorId) {
+
+        List<Appointment> appointmentList =
+                appointmentRepository.findByDoctorId(doctorId);
+
+        List<AppointmentResponseDto> responseDtoList = new ArrayList<>();
+
+        for (Appointment appointment : appointmentList) {
+            AppointmentResponseDto responseDto = new AppointmentResponseDto();
+            BeanUtils.copyProperties(appointment, responseDto);
+            responseDto.setDoctorId(appointment.getDoctor().getId());
+            responseDto.setPatientId(appointment.getPatient().getId());
+            responseDtoList.add(responseDto);
+        }
+
+        return responseDtoList;
+    }
+
+    @Override
+    public List<AppointmentResponseDto> getAppointmentByPatients(Integer patientId) {
+        List<Appointment> appointmentList =
+                appointmentRepository.findByPatientId(patientId);
+
+        List<AppointmentResponseDto> responseDtoList = new ArrayList<>();
+
+        for (Appointment appointment : appointmentList) {
+            AppointmentResponseDto responseDto = new AppointmentResponseDto();
+            BeanUtils.copyProperties(appointment, responseDto);
+            responseDto.setDoctorId(appointment.getDoctor().getId());
+            responseDto.setPatientId(appointment.getPatient().getId());
+            responseDtoList.add(responseDto);
+        }
+        return responseDtoList;
+    }
+
+
+
 }

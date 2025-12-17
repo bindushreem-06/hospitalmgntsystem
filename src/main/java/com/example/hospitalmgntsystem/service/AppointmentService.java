@@ -9,4 +9,6 @@ public interface AppointmentService {
     AppointmentResponseDto bookAppointment(AppointmentRequestDto appointmentRequestDto);
     AppointmentResponseDto cancelAppointment(Integer id);
     List<AppointmentResponseDto> getAllAppointment();
+    List<AppointmentResponseDto> getAppointmentsByDoctor(Integer doctorId);
+    List<AppointmentResponseDto> getAppointmentByPatients(Integer patientId);
 }

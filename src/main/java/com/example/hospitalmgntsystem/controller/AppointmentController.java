@@ -4,6 +4,7 @@ import com.example.hospitalmgntsystem.dto.CommonResponse;
 import com.example.hospitalmgntsystem.dto.requestDto.AppointmentRequestDto;
 import com.example.hospitalmgntsystem.service.AppointmentService;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,6 +29,20 @@ public class AppointmentController {
     @GetMapping("/getAppointments")
     public ResponseEntity<CommonResponse> getAllAppointment(){
         return ResponseEntity.ok(new CommonResponse(false,"All Appointments Fetched Successfully",appointmentService.getAllAppointment()));
+    }
+    @GetMapping("/doctor/{doctorId}")
+    public ResponseEntity<CommonResponse> getAppointmentsByDoctor(
+            @PathVariable Integer doctorId) {
+        return ResponseEntity.ok(new CommonResponse(
+                        false,
+                        "Appointments fetched for doctor",
+                        appointmentService.getAppointmentsByDoctor(doctorId)
+                )
+        );
+    }
+    @GetMapping("/patient/{patientId}")
+    public ResponseEntity<CommonResponse> getAppointmentsByPatient(@PathVariable Integer patientId){
+        return ResponseEntity.ok(new CommonResponse(false,"Appointments fetched for Patients",appointmentService.getAppointmentByPatients(patientId)));
     }
 
 }
